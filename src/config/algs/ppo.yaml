@@ -9,13 +9,8 @@ mask_before_softmax: False
 runner: "parallel"
 
 buffer_size: 8
-batch_size_run: 8
+batch_size_run: 4
 batch_size: 8
-#buffer_size: 3
-#batch_size_run: 3
-#batch_size: 3
-
-
 
 env_args:
   state_last_action: False # critic adds last action internally
@@ -25,19 +20,14 @@ target_update_interval: 200
 
 lr: 0.0005
 critic_lr: 0.0005
-td_lambda: 0.8
+gae_lambda: 0.95
 
 # use PPO
 agent_output_type: "pi_logits"
-learner: "coma_learner_ppo"
-critic_q_fn: "coma"
-critic_baseline_fn: "coma"
-critic_train_mode: "seq"
-critic_train_reps: 1
-q_nstep: 0  # 0 corresponds to default Q, 1 is r + gamma*Q, etc
+learner: "ppo_learner"
+ppo_epochs: 4
+eps_clip: 0.2
+entropy_coef: 0.01
+normalize_advantages: True
 
-GAE_gamma: 0.99
-GAE_lambda: 0.95
-ppo_clip_epsilon: 0.3
-ppo_epoch: 15
 name: "ppo"
